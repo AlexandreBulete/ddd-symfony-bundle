@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 use AlexandreBulete\DddFoundation\Application\Command\CommandBusInterface;
 use AlexandreBulete\DddFoundation\Application\Event\EventDispatcherInterface;
+use AlexandreBulete\DddFoundation\Application\Locale\LocalesInterface;
 use AlexandreBulete\DddFoundation\Application\Query\QueryBusInterface;
+use AlexandreBulete\DddFoundation\Infrastructure\Locale\ConfiguredLocales;
+use AlexandreBulete\DddSymfonyBundle\Routing\LocalizedRouteLoader;
 use AlexandreBulete\DddSymfonyBundle\Event\SymfonyEventDispatcher;
 use AlexandreBulete\DddSymfonyBundle\Messenger\MessengerCommandBus;
 use AlexandreBulete\DddSymfonyBundle\Messenger\Authorization\PermissionRegistry;
@@ -37,6 +40,15 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(SymfonyEventDispatcher::class)
         ->alias(EventDispatcherInterface::class, SymfonyEventDispatcher::class);
+
+    // ── Languages of the site (framework.default_locale / enabled_locales) ───
+    $services->set(ConfiguredLocales::class)
+        ->args(['%kernel.enabled_locales%', '%kernel.default_locale%'])
+        ->alias(LocalesInterface::class, ConfiguredLocales::class);
+    // Routes imported with `options: { ddd_localized: true }` get a language prefix.
+    $services->set('ddd.routing.localized_loader', LocalizedRouteLoader::class)
+        ->decorate('routing.loader')
+        ->args([service('.inner'), service(LocalesInterface::class)]);
 
     // ── Tracing: actor and chain of causes on every message (ADR 0008/0009) ─
     $services->set(TraceContext::class)
