@@ -1,3 +1,21 @@
+## [1.8.0] - 2026-11-30
+
+### 🚀 Features
+
+- The site's languages as a service, language prefixes on marked routes
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.6.0
+
+### ⚙️ Miscellaneous Tasks
+
+- Merge changelog
+## [1.7.0] - 2026-11-25
+
+### 🚀 Features
+
+- Markdown editor that works out of the box
 ## [1.6.0] - 2026-11-20
 
 ### 🚀 Features
