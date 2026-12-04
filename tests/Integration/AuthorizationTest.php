@@ -27,7 +27,8 @@ final class AuthorizationTest extends KernelTestCase
         $registry = self::getContainer()->get(PermissionRegistry::class);
         self::assertInstanceOf(PermissionRegistry::class, $registry);
 
-        self::assertSame(['test.find_trace', 'test.notify_later', 'test.record_trace'], $registry->all());
+        // backoffice.access: the content checks' query, registered by the bundle.
+        self::assertSame(['backoffice.access', 'test.find_trace', 'test.notify_later', 'test.record_trace'], $registry->all());
     }
 
     #[Test]

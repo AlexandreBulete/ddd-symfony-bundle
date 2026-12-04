@@ -12,6 +12,7 @@ use AlexandreBulete\DddSymfonyBundle\Messenger\Authorization\PermissionProviderI
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use AlexandreBulete\DddFoundation\Application\Check\ContentCheckerInterface;
 use AlexandreBulete\DddFoundation\Application\Query\AsQueryHandler;
 use AlexandreBulete\DddFoundation\Application\Query\QueryInterface;
 use AlexandreBulete\DddFoundation\Application\Command\AsCommandHandler;
@@ -93,6 +94,9 @@ class DddSymfonyBundle extends AbstractBundle
 
         $container->registerForAutoconfiguration(PermissionProviderInterface::class)
             ->addTag('ddd.permission_provider');
+
+        $container->registerForAutoconfiguration(ContentCheckerInterface::class)
+            ->addTag(ContentCheckerInterface::TAG);
 
         // Both before Messenger's pass (priority 0), which builds the buses.
         // Authorization after the activity journal's (10): closer to the

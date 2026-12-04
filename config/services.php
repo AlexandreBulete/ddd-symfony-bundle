@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use AlexandreBulete\DddFoundation\Application\Check\ContentCheckerInterface;
+use AlexandreBulete\DddFoundation\Application\Check\FindContentChecksHandler;
 use AlexandreBulete\DddFoundation\Application\Command\CommandBusInterface;
 use AlexandreBulete\DddFoundation\Application\Event\EventDispatcherInterface;
 use AlexandreBulete\DddFoundation\Application\Locale\LocalesInterface;
@@ -49,6 +51,10 @@ return static function (ContainerConfigurator $container): void {
     $services->set('ddd.routing.localized_loader', LocalizedRouteLoader::class)
         ->decorate('routing.loader')
         ->args([service('.inner'), service(LocalesInterface::class)]);
+
+    // ── Content checks (ADR: explicit checks): every module's checkers ───────
+    $services->set(FindContentChecksHandler::class)
+        ->args([tagged_iterator(ContentCheckerInterface::TAG)]);
 
     // ── Tracing: actor and chain of causes on every message (ADR 0008/0009) ─
     $services->set(TraceContext::class)
