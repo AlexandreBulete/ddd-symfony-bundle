@@ -1,3 +1,12 @@
+## [1.9.0] - 2026-12-04
+
+### 🚀 Features
+
+- Register content checkers
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.8.0
 ## [1.8.0] - 2026-11-30
 
 ### 🚀 Features
